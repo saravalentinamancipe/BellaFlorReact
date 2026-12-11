@@ -1,0 +1,72 @@
+/* ===== Estilos generales de Bella Flor ===== */
+body {
+  font-family: 'Century Gothic', sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #fff;
+  color: #333;
+}
+
+/* ===== Barra de navegación ===== */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+}
+
+nav h2 {
+  color: #d4af37;
+  margin: 0;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+}
+
+nav li {
+  color: #d4af37;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* ===== Catálogo: contenedor de tarjetas ===== */
+.Catalogo {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+  padding: 20px;
+}
+
+/* ===== Tarjeta de producto ===== */
+.card {
+  width: 220px;
+  text-align: center;
+  padding: 10px;
+  border: 1px solid #ddd;
+}
+
+.card img {
+  width: 100%;
+  height: auto;
+}
+
+.precio {
+  font-size: 18px;
+  margin: 10px 0;
+}
+
+/* ===== Botón ===== */
+button {
+  background-color: #d4af37;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  font-weight: bold;
+  cursor: pointer;
+}
