@@ -1,13 +1,13 @@
-// Componente ListaProductos: recibe una lista de productos
-// y muestra una tarjeta (componente Producto) por cada uno.
+// Componente ListaProductos: muestra una tarjeta por cada producto recibido.
 import Producto from './Producto'
 
 function ListaProductos(props) {
   return (
     <div className="Catalogo">
       {props.productos.map((producto) => (
-               <Producto
+        <Producto
           key={producto.id}
+          id={producto.id}
           nombre={producto.nombre}
           precio={producto.precio}
           imagen={producto.imagen}

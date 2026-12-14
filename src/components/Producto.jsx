@@ -1,10 +1,9 @@
-// Componente Producto: muestra la tarjeta de un producto del catálogo.
-// Recibe sus datos por props: nombre, precio, imagen y la función agregarAlCarrito.
+// Componente Producto: tarjeta de un producto del catálogo.
+// Recibe por props: id, nombre, precio, imagen y la función agregarAlCarrito.
 function Producto(props) {
-  // Función manejadora: se ejecuta cuando se hace clic en el botón
+  // Al hacer clic, envía el id del producto a App para agregarlo al carrito
   function manejarClic() {
-    // Avisa a App que se agregó un producto (App suma 1 al estado)
-    props.agregarAlCarrito()
+    props.agregarAlCarrito(props.id)
   }
 
   return (

@@ -1,79 +1,79 @@
-// Componente principal de Bella Flor
-import { useState } from 'react'
+// Componente principal de Bella Flor.
+// Obtiene los productos y el carrito desde la API (Node + Express).
+import { useState, useEffect } from 'react'
 import './App.css'
 import Navbar from './components/Navbar'
 import ListaProductos from './components/ListaProductos'
 import FormularioProducto from './components/FormularioProducto'
 
-// Lista de productos del catálogo (datos de ejemplo)
-const productosIniciales = [
-  {
-    id: 1,
-    nombre: 'Cilindro de 24 rosas',
-    precio: 90000,
-    imagen: '/img/cilindro de 24 rosas.png',
-  },
-  {
-    id: 2,
-    nombre: 'Cilindro de 48 rosas',
-    precio: 130000,
-    imagen: '/img/cilindro48.png',
-  },
-  {
-    id: 3,
-    nombre: 'Cilindro de 72 rosas',
-    precio: 180000,
-    imagen: '/img/cilindro72.png',
-  },
-  {
-    id: 4,
-    nombre: 'Cilindro exótico 01',
-    precio: 150000,
-    imagen: '/img/cilindroexotico01.png',
-  },
-  {
-    id: 5,
-    nombre: 'Cilindro exótico 02',
-    precio: 150000,
-    imagen: '/img/cilindroexotico02.png',
-  },
-  {
-    id: 6,
-    nombre: 'Cilindro exótico 03',
-    precio: 150000,
-    imagen: '/img/cilindroexotico03.png',
-  },
-]
+// Dirección base de la API
+const API = 'http://localhost:3000/api'
 
 function App() {
-  // Estado: cantidad de productos agregados al carrito
+  // Estados: lista de productos, cantidad en el carrito y mensaje de error
+  const [productos, setProductos] = useState([])
   const [cantidadCarrito, setCantidadCarrito] = useState(0)
-  // Estado: lista de productos del catálogo (empieza con los iniciales)
-  const [productos, setProductos] = useState(productosIniciales)
+  const [error, setError] = useState('')
 
-  // Función que suma 1 al carrito (se la pasaremos a los productos)
-  function agregarAlCarrito() {
-    setCantidadCarrito(cantidadCarrito + 1)
+  // Pide los productos a la API
+  async function cargarProductos() {
+    try {
+      const respuesta = await fetch(API + '/productos')
+      setProductos(await respuesta.json())
+      setError('')
+    } catch (e) {
+      setError('No se pudo conectar con la API. Verifique que el servidor esté encendido.')
+    }
   }
-  // Función que agrega un producto nuevo a la lista del catálogo
-  function agregarProducto(nuevoProducto) {
-    // Copiamos los productos actuales y sumamos el nuevo al final
-    setProductos([...productos, nuevoProducto])
+
+  // Pide el carrito a la API y suma las cantidades
+  async function cargarCarrito() {
+    try {
+      const respuesta = await fetch(API + '/carrito')
+      const datos = await respuesta.json()
+      setCantidadCarrito(datos.items.reduce((suma, item) => suma + item.cantidad, 0))
+    } catch (e) {
+      setCantidadCarrito(0)
+    }
   }
+
+  // Al abrir la página, carga los datos una sola vez
+  useEffect(() => {
+    cargarProductos()
+    cargarCarrito()
+  }, [])
+
+  // Agrega un producto al carrito mediante la API
+  async function agregarAlCarrito(idProducto) {
+    await fetch(API + '/carrito', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ idProducto: idProducto }),
+    })
+    cargarCarrito()
+  }
+
+  // Crea un producto nuevo mediante la API
+  async function agregarProducto(nuevoProducto) {
+    await fetch(API + '/productos', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        nombre: nuevoProducto.nombre,
+        precio: nuevoProducto.precio,
+        imagen: nuevoProducto.imagen,
+      }),
+    })
+    cargarProductos()
+  }
+
   return (
     <div>
-      {/* Navbar recibe la cantidad del carrito para mostrarla */}
       <Navbar cantidadCarrito={cantidadCarrito} />
-
       <h2>Catálogo de Productos</h2>
-      {/* El formulario recibe la función para agregar productos */}
+      {error && <p>{error}</p>}
       <FormularioProducto agregarProducto={agregarProducto} />
-
-      {/* ListaProductos recibe los productos y la función para agregar */}
-      <ListaProductos
-        productos={productos}
-        agregarAlCarrito={agregarAlCarrito}
-      />
+      <ListaProductos productos={productos} agregarAlCarrito={agregarAlCarrito} />
     </div>
   )
 }
